@@ -1,0 +1,16 @@
+const router = require('express').Router();
+const { body, param } = require('express-validator');
+const c = require('../controllers/adminController');
+const validate = require('../middleware/validate');
+const { protect, requireRole } = require('../middleware/auth');
+const id = param('id').isMongoId().withMessage('Bad id.');
+const decision = [id, body('action').isIn(['approve', 'reject']), body('reason').optional().isString().isLength({ max: 300 })];
+router.use(protect, requireRole('admin'));
+router.get('/stats', c.stats);
+router.get('/artisans', c.artisans);
+router.get('/products', c.products);
+router.get('/users', c.users);
+router.patch('/artisans/:id', decision, validate, c.decideArtisan);
+router.patch('/products/:id', decision, validate, c.decideProduct);
+router.patch('/users/:id/block', [id, body('blocked').isBoolean()], validate, c.block);
+module.exports = router;

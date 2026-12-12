@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply font-body text-ivory antialiased text-lg;
+    background-color: #1E0538;
+    background-image: radial-gradient(ellipse at 50% -10%, #3a0f6b 0, #1E0538 55%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3 { @apply font-display; }
+  :focus-visible { outline: 3px solid #D4AF37; outline-offset: 3px; }
+}
+@layer components {
+  .btn-gold { @apply inline-flex items-center justify-center gap-3 rounded-full border border-gold px-7 py-3.5 min-h-[56px] text-lg font-extrabold text-royal shadow-glow transition hover:-translate-y-0.5 hover:shadow-glowlg disabled:opacity-50 disabled:pointer-events-none; background: linear-gradient(135deg, #F0D77A, #D4AF37 55%, #A8841C); }
+  .btn-outline { @apply inline-flex items-center justify-center gap-3 rounded-full border border-gold px-7 py-3.5 min-h-[56px] text-lg font-extrabold text-gold transition hover:-translate-y-0.5 hover:bg-gold/10 hover:shadow-glow; }
+  .card-gold { @apply rounded-3xl border border-gold/50 bg-plum/80 shadow-glow; }
+  .input { @apply w-full min-h-[56px] rounded-2xl border border-gold/50 bg-royal/70 px-5 py-3 text-lg text-ivory placeholder:text-mist/60 focus:border-gold focus:shadow-glow outline-none; }
+  .skeleton { @apply relative overflow-hidden rounded-2xl bg-plum; }
+  .skeleton::after { content: ''; @apply absolute inset-0 -translate-x-full; background: linear-gradient(90deg, transparent, rgba(212,175,55,.18), transparent); animation: shimmer 1.4s infinite; }
+  .glow-text { text-shadow: 0 0 30px rgba(212,175,55,.35); }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

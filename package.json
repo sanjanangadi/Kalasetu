@@ -1,0 +1,14 @@
+{
+  "name": "kalasetu",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "npm install --prefix server && npm install --prefix client --include=dev && npm run build --prefix client",
+    "start": "node server/server.js",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "seed": "node server/scripts/seed.js",
+    "hash-pin": "node server/scripts/hashPin.js"
+  }
+}
